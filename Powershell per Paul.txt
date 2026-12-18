@@ -1,0 +1,20 @@
+$baseUrl = "https://arjelle.altervista.org/Indice_Paul/"
+$items = Get-ChildItem *.txt | Sort-Object LastWriteTime -Descending | ForEach-Object {
+    $titolo = [System.Net.WebUtility]::HtmlEncode($_.BaseName)
+    $url = $baseUrl + [System.Uri]::EscapeDataString($_.Name)
+    "  <li><a href=`"$url`">$titolo</a></li>"
+}
+
+@(
+  "<!doctype html>",
+  "<html lang=`"it`">",
+  "<head><meta charset=`"utf-8`"><title>Indice Archivio - Paul Emmanuel</title></head>",
+  "<body>",
+  "<h2>Indice Archivio - Paul Emmanuel</h2>",
+  "<ul>"
+) + $items + @(
+  "</ul>",
+  "</body>",
+  "</html>"
+) | Out-File -Encoding UTF8 00_INDICE_GENERALE.html
+
